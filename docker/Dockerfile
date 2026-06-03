@@ -1,4 +1,6 @@
-FROM ghcr.io/platformio/platformio-core:latest
+FROM python:3.12-slim-bookworm
+
+RUN pip install --no-cache-dir -U platformio
 
 WORKDIR /workspace
 

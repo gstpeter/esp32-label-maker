@@ -61,7 +61,7 @@ After upload, open the serial monitor and type:
 | `TEST` | Print smoke-test label + QR |
 | `TEXT <msg>` | `TEXT Hello World` |
 | `FEED [n]` | `FEED 3` |
-| `QRCODE <data>` | `QRCODE https://example.com` |
+| `BARCODE <text>` | `BARCODE ESP32-LABEL` |
 
 On boot, a smoke-test label is printed automatically.
 
@@ -75,6 +75,17 @@ ESP32/
 ├── platformio.ini    # Board, libs, pins
 └── .github/workflows # CI
 ```
+
+## GitHub
+
+After installing the GitHub CLI (`winget install GitHub.cli`):
+
+```powershell
+gh auth login
+.\scripts\setup-github.ps1
+```
+
+Use `-Visibility private` for an internal-only repo.
 
 ## CI
 

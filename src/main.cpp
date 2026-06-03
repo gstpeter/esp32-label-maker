@@ -19,7 +19,7 @@ void printHelp() {
   Serial.println(F("  HELP              — show this help"));
   Serial.println(F("  TEXT <message>    — print a line of text"));
   Serial.println(F("  FEED [n]          — feed paper n lines (default 3)"));
-  Serial.println(F("  QRCODE <data>     — print a QR code"));
+  Serial.println(F("  BARCODE <text>    — print a CODE128 barcode"));
   Serial.println(F("  TEST              — print smoke-test label"));
 }
 
@@ -27,7 +27,7 @@ void runSmokeTest() {
   printer.println(F("ESP32 Label Maker"));
   printer.println(F("Smoke test OK"));
   printer.feed(2);
-  printer.printQR(F("https://github.com"));
+  printer.printBarcode("ESP32-LABEL", CODE128);
   printer.feed(3);
 }
 
@@ -73,14 +73,14 @@ void handleCommand(const String &line) {
     return;
   }
 
-  if (cmd == F("QRCODE")) {
+  if (cmd == F("BARCODE")) {
     if (args.length() == 0) {
-      Serial.println(F("ERR: QRCODE requires data"));
+      Serial.println(F("ERR: BARCODE requires text"));
       return;
     }
-    printer.printQR(args.c_str());
+    printer.printBarcode(args.c_str(), CODE128);
     printer.feed(2);
-    Serial.println(F("OK: QR code sent"));
+    Serial.println(F("OK: barcode sent"));
     return;
   }
 

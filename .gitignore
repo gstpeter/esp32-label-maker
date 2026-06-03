@@ -1,0 +1,23 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# Build artifacts
+*.bin
+*.elf
+*.map
+
+# IDE
+.vscode/.browse*
+.idea/
+
+# Secrets and local config
+.env
+.env.*
+sdkconfig.old
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
